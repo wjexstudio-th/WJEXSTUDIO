@@ -14,5 +14,7 @@ jobs:
           git init -q
           git fetch --depth=1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach "$GITHUB_SHA"
-      - name: Compare the installed skill with the source
+      - name: Test CLI behavior
+        run: npm test
+      - name: Check both installation methods
         run: bash scripts/check-install.sh

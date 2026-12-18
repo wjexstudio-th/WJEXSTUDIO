@@ -1,0 +1,34 @@
+{
+  "name": "wjexstudio",
+  "version": "0.2.0",
+  "description": "Install the WJEXSTUDIO Agent Skill for planning, verifying and resuming project work.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wjexstudio-th/WJEXSTUDIO.git"
+  },
+  "homepage": "https://github.com/wjexstudio-th/WJEXSTUDIO#readme",
+  "bugs": {
+    "url": "https://github.com/wjexstudio-th/WJEXSTUDIO/issues"
+  },
+  "keywords": ["agent-skills", "codex", "cli", "developer-tools"],
+  "bin": {
+    "wjexstudio": "bin/wjexstudio.mjs"
+  },
+  "files": [
+    "bin/wjexstudio.mjs",
+    "skills/wjexstudio/SKILL.md",
+    "skills/wjexstudio/agents/openai.yaml",
+    "skills/wjexstudio/references/*.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

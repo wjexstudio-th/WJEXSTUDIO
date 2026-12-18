@@ -9,7 +9,21 @@ Ask for a feature in plain language. The agent checks the current state, chooses
 
 ## Install in a project
 
-Run this command from the project root with Git, Node.js and npm available.
+### Install the bundled skill
+
+From the project root, run the WJEXSTUDIO CLI with Node.js 22 or newer and npm.
+
+```sh
+npx github:wjexstudio-th/WJEXSTUDIO#v0.2.0 install
+```
+
+This command uses GitHub as the package source. The CLI copies the bundled files to `.agents/skills/wjexstudio/`. It leaves `AGENTS.md` and `skills-lock.json` alone. Once downloaded, the installer needs no network access or runtime dependencies.
+
+Run it again to check that the installed files match. If they differ or the path contains a symbolic link, installation stops. Review any local changes and move the existing skill aside before installing a different version.
+
+### Install with the Skills CLI
+
+Choose this method for lockfile tracking or for a client other than Codex. Run it from the project root with Git, Node.js and npm available.
 
 ```sh
 npx skills add wjexstudio-th/WJEXSTUDIO -a codex -p
@@ -20,10 +34,10 @@ The [Skills CLI](https://github.com/vercel-labs/skills) installs the skill in `.
 To use a specific release, install from its tag instead.
 
 ```sh
-npx skills@1.11.0 add https://github.com/wjexstudio-th/WJEXSTUDIO/tree/v0.1.0/skills/wjexstudio -a codex -p
+npx skills@1.11.0 add https://github.com/wjexstudio-th/WJEXSTUDIO/tree/v0.2.0/skills/wjexstudio -a codex -p
 ```
 
-The version after `skills@` selects the installer. The Git tag selects WJEXSTUDIO.
+The version after `skills@` selects the installer. The Git tag selects WJEXSTUDIO. The v0.2.0 release adds the CLI and bundles the same skill files as v0.1.0.
 
 ## Try it
 
@@ -59,7 +73,7 @@ Keep architecture decisions, test commands, accounts and publishing permissions 
 | [Engineering playbooks](skills/wjexstudio/references/engineering.md) | Investigate, design, build a feature, debug, refactor, measure, prototype or resume work. |
 | [Ideas, lessons and content](skills/wjexstudio/references/knowledge.md) | Save an idea on request, keep a reusable lesson or turn approved work into a draft and measure its results. |
 
-## Manage the installation
+## Manage a Skills CLI installation
 
 ```sh
 npx skills list -a codex
@@ -67,11 +81,11 @@ npx skills update wjexstudio -p
 npx skills remove wjexstudio -a codex
 ```
 
-Review updates before adopting them. If you follow a release tag, select the next tag explicitly. Remove any project instruction you added when you uninstall.
+These management commands apply to installations tracked by the Skills CLI. Review updates before adopting them. If you follow a release tag, select the next tag explicitly. Remove any project instruction you added when you uninstall.
 
 ## Contribute
 
-See [Contributing](CONTRIBUTING.md) for a local installation check and a way to test behavior. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and [report security issues privately](SECURITY.md).
+See [Contributing](CONTRIBUTING.md) for the CLI tests, a local installation check and a way to test behavior. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and [report security issues privately](SECURITY.md).
 
 The engineering workflow draws inspiration from [PSTACK](https://github.com/cursor/plugins/tree/main/pstack). WJEXSTUDIO is an independent project.
 

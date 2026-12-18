@@ -11,9 +11,10 @@ Describe a task where an agent made a poor decision, what it did and what a bett
 
 ## Check the installation
 
-From the repository root, run the same check as CI. This requires Bash, Git, Node.js and npm. The script installs the local skill in a fresh temporary project, compares the installed files and cleans up the temporary directory.
+Use Bash, Git, Node.js 22 or newer and npm. Run these commands from the repository root. The tests exercise the CLI in isolated projects, including repeat installs, local changes and symbolic links. The script packs the npm artifact, installs it offline and compares both installation methods with the source.
 
 ```sh
+npm test
 bash scripts/check-install.sh
 ```
 
