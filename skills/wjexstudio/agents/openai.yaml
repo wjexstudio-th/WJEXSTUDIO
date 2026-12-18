@@ -1,0 +1,4 @@
+interface:
+  display_name: "WJEXSTUDIO"
+  short_description: "Plan, verify, and resume work across projects"
+  default_prompt: "Use $wjexstudio to check the current project state and plan the smallest verifiable change for my request."

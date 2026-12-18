@@ -1,0 +1,22 @@
+# Local installations and development tools
+node_modules/
+.npm/
+.agents/
+skills-lock.json
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
