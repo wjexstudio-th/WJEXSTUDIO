@@ -11,9 +11,10 @@ jobs:
     steps:
       - name: Fetch the exact public revision without credentials
         run: |
-          git init -q
-          git fetch --depth=1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
-          git checkout --detach "$GITHUB_SHA"
+          curl --fail --silent --show-error --retry 3 --retry-connrefused --max-time 30 \
+            --output "$RUNNER_TEMP/source.tar.gz" \
+            "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1
       - name: Test CLI behavior
         run: npm test
       - name: Check both installation methods
